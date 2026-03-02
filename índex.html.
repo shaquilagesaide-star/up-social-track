@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncGrow - IA de Redes Sociais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: white; font-family: sans-serif; }
+        .chat-container { height: 300px; overflow-y: auto; }
+        .tab-content { display: none; }
+        .active { display: block; }
+    </style>
+</head>
+<body class="p-4">
+
+    <header class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-blue-400">SyncGrow</h1>
+        <p class="text-gray-400 text-sm">Seu consultor de crescimento</p>
+    </header>
+
+    <main class="max-w-md mx-auto bg-slate-800 rounded-3xl p-6 shadow-2xl border border-slate-700">
+        
+        <div id="home" class="tab-content active">
+            <h2 class="text-xl font-bold mb-4">Seus Números</h2>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-slate-700 p-4 rounded-xl text-center">
+                    <p class="text-xs text-gray-400 uppercase">Seguidores</p>
+                    <p class="text-2xl font-bold text-green-400">+12%</p>
+                </div>
+                <div class="bg-slate-700 p-4 rounded-xl text-center">
+                    <p class="text-xs text-gray-400 uppercase">Engajamento</p>
+                    <p class="text-2xl font-bold text-blue-400">4.8%</p>
+                </div>
+            </div>
+            <div class="bg-blue-900/30 border border-blue-500/50 p-4 rounded-xl mb-4">
+                <p class="text-sm font-medium">💡 Dica do Dia:</p>
+                <p class="text-xs text-blue-200 mt-1">Poste um Reels com o áudio "Trending Now" às 18:30 para maximizar o alcance.</p>
+            </div>
+        </div>
+
+        <div id="chat" class="tab-content">
+            <h2 class="text-xl font-bold mb-4">Consultor IA</h2>
+            <div id="chatBox" class="chat-container space-y-3 mb-4 pr-2">
+                <div class="bg-slate-700 p-3 rounded-lg text-sm self-start max-w-[80%]">
+                    Oi! Eu analisei seu Instagram. Quer saber por que seu último post não rendeu tanto?
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <input id="userInput" type="text" placeholder="Pergunte algo..." class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+                <button onclick="sendMessage()" class="bg-blue-600 px-4 py-2 rounded-lg font-bold">></button>
+            </div>
+        </div>
+
+        <div id="sync" class="tab-content text-center">
+            <h2 class="text-xl font-bold mb-4">Conectar Redes</h2>
+            <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 p-3 rounded-xl mb-3 font-bold">Conectar Instagram</button>
+            <button class="w-full bg-black border border-slate-600 p-3 rounded-xl mb-3 font-bold">Conectar TikTok</button>
+            <p class="text-[10px] text-gray-500 mt-4 italic">Seus dados são criptografados e seguros.</p>
+        </div>
+
+    </main>
+
+    <nav class="fixed bottom-6 left-0 right-0 max-w-md mx-auto px-10">
+        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-700 p-3 rounded-full flex justify-between shadow-xl">
+            <button onclick="showTab('home')" class="text-blue-400 px-4">🏠</button>
+            <button onclick="showTab('chat')" class="text-blue-400 px-4">💬</button>
+            <button onclick="showTab('sync')" class="text-blue-400 px-4">⚙️</button>
+        </div>
+    </nav>
+
+    <script>
+        // Trocar Abas
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Lógica Simples do Chat
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatBox = document.getElementById('chatBox');
+            
+            if (input.value.trim() !== "") {
+                // Mensagem do Usuário
+                chatBox.innerHTML += `<div class="bg-blue-600 p-3 rounded-lg text-sm self-end ml-auto max-w-[80%] text-right">${input.value}</div>`;
+                
+                // Resposta Automática Simulada
+                setTimeout(() => {
+                    chatBox.innerHTML += `<div class="bg-slate-700 p-3 rounded-lg text-sm self-start max-w-[80%]">Interessante! Analisando seu perfil, vi que Reels com legendas curtas performam 30% melhor para você.</div>`;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, 1000);
+
+                input.value = "";
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
